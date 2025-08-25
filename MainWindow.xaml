@@ -1,0 +1,47 @@
+﻿<Window x:Class="Ljy.GameSaveOver.Work.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Ljy.GameSaveOver.Work"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="700" Width="500">
+    
+    <!--整个面板 垂直排列-->
+    <StackPanel Orientation="Vertical">
+        <!--TAB页-->
+        <TabControl>
+            <TabItem Header="最后纪元">
+                <StackPanel Orientation="Vertical">
+                    <!--面板_角色 水平排列-->
+                    <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                        <Label x:Name="label_game1_role" Content="角色信息：" Width="80" HorizontalAlignment="Left" HorizontalContentAlignment="Center" VerticalAlignment="Top"/>
+                        <ComboBox x:Name="cb_game1_role" Width="120" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <!--面板_存档备份 水平排列-->
+                    <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                        <Label x:Name="label_game1_backup" Content="存档备份：" Width="80" HorizontalAlignment="Left" HorizontalContentAlignment="Center" VerticalAlignment="Top"/>
+                        <Button x:Name="btn_game1_backup" Content="确定" Width="80" HorizontalAlignment="Left" VerticalAlignment="Top" Click="btn_game1_backup_Click"/>
+                    </StackPanel>
+
+                    <!--面板_重置仓库数据 水平排列-->
+                    <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                        <Label x:Name="label_game1_reset_warehouse" Content="重置仓库：" Width="80" HorizontalAlignment="Left" HorizontalContentAlignment="Center" VerticalAlignment="Top"/>
+                        <Button x:Name="btn_game1_reset_warehouse" Content="确定" Width="80" HorizontalAlignment="Left" VerticalAlignment="Top" Click="btn_game1_reset_warehouse_Click"/>
+                    </StackPanel>
+
+                    <!--面板_重置角色数据 水平排列-->
+                    <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                        <Label x:Name="label_game1_reset_role" Content="重置角色：" Width="80" HorizontalAlignment="Left" HorizontalContentAlignment="Center" VerticalAlignment="Top"/>
+                        <Button x:Name="btn_game1_reset_role" Content="确定" Width="80" HorizontalAlignment="Left" VerticalAlignment="Top" Click="btn_game1_reset_role_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="恐怖黎明">
+                <Grid Background="#FFE5E5E5"/>
+            </TabItem>
+        </TabControl>
+    </StackPanel>
+</Window>
