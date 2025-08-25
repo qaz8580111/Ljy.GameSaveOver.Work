@@ -9,22 +9,32 @@ namespace Ljy.GameSaveOver.Work;
 /// </summary>
 public partial class MainWindow : Window
 {
+    //private Game1Config _config = new Game1Config
+    //{
+    //    Source_SavePath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\data",
+    //    Backup_DeepPath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\深度备份",
+    //    Backup_RolePath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\[RoleName]",
+    //    Backup_CommonPath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\通用配置",
+    //    RoleFileNameList = new List<string> { "角色1数据1.txt", "角色1数据2.txt", "角色2数据1.txt", "角色2数据2.txt" },
+    //    MaterialFileNameList = new List<string> { "材料.txt" },
+    //    SpecialFileNameList = new List<string> { }
+    //};
     private Game1Config _config = new Game1Config
     {
-        Source_SavePath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\data",
-        Backup_DeepPath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\深度备份",
-        Backup_RolePath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\[RoleName]",
-        Backup_CommonPath = @"D:\Projects\Ljy.Wpf.Work\Ljy.GameSaveOver.Work\testdemo\通用配置",
-        RoleFileNameList = new List<string> { "角色1数据1.txt", "角色1数据2.txt", "角色2数据1.txt", "角色2数据2.txt" },
-        MaterialFileNameList = new List<string> { "材料.txt" },
+        Source_SavePath = @"C:\Users\Administrator\AppData\LocalLow\Eleventh Hour Games\Last Epoch\Saves",
+        Backup_DeepPath = @"C:\Users\Administrator\AppData\LocalLow\Eleventh Hour Games\Last Epoch\存档备份\深度备份",
+        Backup_RolePath = @"C:\Users\Administrator\AppData\LocalLow\Eleventh Hour Games\Last Epoch\存档备份\[RoleName]",
+        Backup_CommonPath = @"C:\Users\Administrator\AppData\LocalLow\Eleventh Hour Games\Last Epoch\存档备份\通用配置",
+        RoleFileNameList = new List<string> { "1CHARACTERSLOT_BETA_0", "1CHARACTERSLOT_BETA_0.bak", "1CHARACTERSLOT_BETA_1", "1CHARACTERSLOT_BETA_1.bak" },
+        MaterialFileNameList = new List<string> { "STASH_0", "STASH_0.bak" },
         SpecialFileNameList = new List<string> { }
     };
 
-    private List<Game1RoleOutput> _game1RoleList =
-    [
+    private List<Game1RoleOutput> _game1RoleList = new List<Game1RoleOutput>
+    {
         new Game1RoleOutput { Name = "游侠", Code = "YX", Index = 0 },
-        new Game1RoleOutput { Name = "亡灵法师", Code = "WLFS", Index = 1 }
-    ];
+        new Game1RoleOutput { Name = "侍祭", Code = "SJ", Index = 1 }
+    };
 
     public MainWindow()
     {
@@ -45,7 +55,7 @@ public partial class MainWindow : Window
     /// <param name="e"></param>
     private void btn_game1_backup_Click(object sender, RoutedEventArgs e)
     {
-        MessageBoxResult result = MessageBox.Show(
+        MessageBoxResult result = System.Windows.MessageBox.Show(
             "确定要执行此操作吗？",
             "操作确认",
             MessageBoxButton.YesNo,
@@ -87,7 +97,7 @@ public partial class MainWindow : Window
                     File.Copy(fileitem, Path.Combine(deepBackupPath, fileName), true);
                 }
             }
-            MessageBox.Show("复制完成", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+            System.Windows.MessageBox.Show("复制完成", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
 
             //清除历史数据
             Task.Run(DeleteDeepBackupData);
@@ -102,7 +112,7 @@ public partial class MainWindow : Window
     /// <param name="e"></param>
     private void btn_game1_reset_warehouse_Click(object sender, RoutedEventArgs e)
     {
-        MessageBoxResult result = MessageBox.Show(
+        MessageBoxResult result = System.Windows.MessageBox.Show(
             "确定要执行此操作吗？",
             "操作确认",
             MessageBoxButton.YesNo,
@@ -122,7 +132,7 @@ public partial class MainWindow : Window
                     File.Copy(fileitem, Path.Combine(_config.Source_SavePath, fileName), true);
                 }
             }
-            MessageBox.Show("重置仓库完成", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+            System.Windows.MessageBox.Show("重置仓库完成", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 
@@ -134,7 +144,7 @@ public partial class MainWindow : Window
     /// <param name="e"></param>
     private void btn_game1_reset_role_Click(object sender, RoutedEventArgs e)
     {
-        MessageBoxResult result = MessageBox.Show(
+        MessageBoxResult result = System.Windows.MessageBox.Show(
             "确定要执行此操作吗？",
             "操作确认",
             MessageBoxButton.YesNo,
@@ -146,18 +156,18 @@ public partial class MainWindow : Window
             //获取重置当前选中角色
             if(cb_game1_role.SelectedItem == null)
             {
-                MessageBox.Show("请先选择角色[0]", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
+                System.Windows.MessageBox.Show("请先选择角色[0]", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             string roleName = cb_game1_role.SelectedItem.ToString() ?? "";
             if(string.IsNullOrEmpty(roleName))
             {
-                MessageBox.Show("请先选择角色[1]", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
+                System.Windows.MessageBox.Show("请先选择角色[1]", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if(!_game1RoleList.Any(t=>t.Name == roleName))
             {
-                MessageBox.Show("选中角色异常", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
+                System.Windows.MessageBox.Show("选中角色异常", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -173,7 +183,7 @@ public partial class MainWindow : Window
                     File.Copy(fileitem, Path.Combine(_config.Source_SavePath, fileName), true);
                 }
             }
-            MessageBox.Show("重置角色完成", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+            System.Windows.MessageBox.Show("重置角色完成", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 
@@ -185,8 +195,8 @@ public partial class MainWindow : Window
     /// <returns></returns>
     private string GetRoleName(string fileName)
     {
-        if (fileName.Contains("角色1")) return _game1RoleList[0].Name;
-        else if (fileName.Contains("角色2")) return _game1RoleList[1].Name;
+        if (fileName.Contains("1CHARACTERSLOT_BETA_0")) return _game1RoleList[0].Name;
+        else if (fileName.Contains("1CHARACTERSLOT_BETA_1")) return _game1RoleList[1].Name;
         else return "其他角色";
     }
 
